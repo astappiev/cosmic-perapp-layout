@@ -1,0 +1,18 @@
+[package]
+name = "cosmic-perapp-layout"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Per-application keyboard layout memory for the COSMIC desktop"
+repository = "https://github.com/astappiev/cosmic-perapp-layout"
+
+[dependencies]
+cosmic-protocols = { git = "https://github.com/pop-os/cosmic-protocols", features = ["client"] }
+cosmic-client-toolkit = { git = "https://github.com/pop-os/cosmic-protocols" }
+sctk = { package = "smithay-client-toolkit", version = "0.20" }
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
